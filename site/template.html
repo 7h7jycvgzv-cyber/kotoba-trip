@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{page_url}}">
+{{hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{page_url}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23c8102e'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#1d1d1f;--muted:#5f6368;--line:#e6e2dc;--paper:#fbf8f3;--red:#c8102e;--red-dark:#9d0c24;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:var(--red-dark)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--red)}
+.langs{display:flex;gap:10px;font-size:.9rem;flex-wrap:wrap}
+.langs a{text-decoration:none;color:var(--muted)}
+.langs a[aria-current]{color:var(--ink);font-weight:700}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px}
+.btn:hover,.btn:focus-visible{background:var(--red-dark)}
+.btn.small{padding:8px 16px;font-size:.9rem}
+.hero{padding:56px 0 40px}
+.kicker{color:var(--red-dark);font-weight:700;font-size:.9rem;letter-spacing:.02em}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.3em 0 .4em}
+.sub{font-size:1.15rem;color:#3c4043;max-width:640px}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:#3c4043}
+.phrase .label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.phrase .ja{font-size:1.35rem;font-weight:700;margin:6px 0 2px}
+.phrase .romaji{color:var(--red-dark);font-style:italic}
+.phrase .tr{margin:6px 0 12px}
+.play{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.play:hover,.play:focus-visible{border-color:var(--red)}
+.hint{color:var(--muted);font-size:.9rem;margin-top:-6px}
+ol.steps{padding-left:1.2em;margin:0}
+ol.steps li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+.cta{text-align:center;padding:56px 0}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.85rem}
+footer h2{font-size:1rem;margin:0 0 6px;color:var(--ink)}
+footer p{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="./">Kotoba <span>Trip</span></a>
+  <nav class="langs" aria-label="Language">{{lang_links}}</nav>
+  <a class="btn small" href="{{form_url}}" rel="noopener">{{nav_cta}}</a>
+</header>
+
+<main>
+<div class="hero">
+  <div class="kicker">{{hero_kicker}}</div>
+  <h1>{{hero_title}}</h1>
+  <p class="sub">{{hero_sub}}</p>
+  <a class="btn" href="{{form_url}}" rel="noopener">{{hero_cta}}</a>
+  <p class="note">{{hero_note}}</p>
+</div>
+
+<section aria-labelledby="demo">
+  <h2 id="demo">{{demo_title}}</h2>
+  <p class="hint">{{demo_hint}}</p>
+  <div class="grid">{{phrase_cards}}</div>
+</section>
+
+<section aria-labelledby="features">
+  <h2 id="features">{{features_title}}</h2>
+  <div class="grid">{{feature_cards}}</div>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">{{how_title}}</h2>
+  <ol class="steps">{{step_items}}</ol>
+</section>
+
+<section aria-labelledby="price">
+  <h2 id="price">{{price_title}}</h2>
+  <p>{{price_text}}</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">{{faq_title}}</h2>
+  {{faq_items}}
+</section>
+
+<section class="cta">
+  <h2>{{cta_title}}</h2>
+  <p>{{cta_text}}</p>
+  <a class="btn" href="{{form_url}}" rel="noopener">{{cta_button}}</a>
+</section>
+</main>
+
+<footer>
+  <h2>{{privacy_title}}</h2>
+  <p>{{privacy_text}}</p>
+  <p>{{operator_label}}: {{operator}} · <a href="mailto:{{contact_email}}">{{contact_email}}</a></p>
+  <p>{{footer}}</p>
+</footer>
+</div>
+<script>
+(function () {
+  var synth = window.speechSynthesis;
+  var buttons = document.querySelectorAll(".play");
+  if (!synth) { buttons.forEach(function (b) { b.hidden = true; }); return; }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(b.getAttribute("data-ja"));
+      u.lang = "ja-JP";
+      u.rate = 0.85;
+      var ja = synth.getVoices().filter(function (v) { return v.lang && v.lang.indexOf("ja") === 0; })[0];
+      if (ja) { u.voice = ja; }
+      synth.speak(u);
+    });
+  });
+})();
+</script>
+</body>
+</html>

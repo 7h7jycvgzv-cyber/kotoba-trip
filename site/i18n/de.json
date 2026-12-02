@@ -1,0 +1,49 @@
+{
+  "html_lang": "de",
+  "lang_name": "Deutsch",
+  "title": "Kotoba Trip — Japanisch sprechen auf deiner Japanreise",
+  "description": "Übe vor deiner Japanreise, Japanisch zu sprechen – mit einer KI, die dir alles auf Deutsch erklärt. Trag dich in die Warteliste ein.",
+  "nav_cta": "Warteliste",
+  "hero_kicker": "Bald verfügbar · auf Deutsch",
+  "hero_title": "Sprich Japanisch in Japan – ab dem ersten Tag.",
+  "hero_sub": "Im Restaurant bestellen, den richtigen Zug nehmen, im Ryokan einchecken: Übe laut mit einer KI, die dich korrigiert und alles auf Deutsch erklärt. Ganz ohne Umweg über Englisch.",
+  "hero_cta": "Auf die Warteliste",
+  "hero_note": "Kostenlos und unverbindlich. Wir schreiben dir nur einmal: zum Start.",
+  "demo_title": "Probier's aus: vier nützliche Sätze",
+  "demo_hint": "Tippe auf ▶, um die japanische Aussprache zu hören (Stimme deines Browsers).",
+  "listen": "Anhören",
+  "scenes": [
+    {"label": "Im Restaurant", "tr": "Das hier, bitte (eins)."},
+    {"label": "Im Zug", "tr": "Fährt dieser Zug nach Kyoto?"},
+    {"label": "Im Ryokan", "tr": "Ich möchte bitte einchecken."},
+    {"label": "Im Laden", "tr": "Kann ich mit Karte bezahlen?"}
+  ],
+  "features_title": "Was Kotoba Trip dir bieten wird",
+  "features": [
+    {"t": "Echte Reisesituationen", "d": "Restaurant, Bahnhof, Hotel, Laden, Tempel, Apotheke: Du lernst genau das, was du unterwegs brauchst – nicht mehr."},
+    {"t": "Eine KI, die Deutsch mit dir spricht", "d": "Du sprichst Japanisch, die KI antwortet – und erklärt dir auf Deutsch, was gut war und wie du es noch besser sagst."},
+    {"t": "Gepflogenheiten und Höflichkeit", "d": "Wann man sich verbeugt, wie man sich bedankt, was man vermeidet: kurze kulturelle Tipps für eine entspannte Reise."}
+  ],
+  "how_title": "So wird es funktionieren",
+  "steps": [
+    "Gib Reisedatum und Stationen deiner Reise an.",
+    "Du bekommst einen Plan für 4 bis 6 Wochen – ein paar Minuten am Tag.",
+    "Übe laut mit der KI und nimm deine Sätze auf dem Handy mit auf die Reise."
+  ],
+  "price_title": "Geplanter Preis",
+  "price_text": "Eine einmalige Zahlung pro Reise, etwa 19 bis 29 €. Wer auf der Warteliste steht, bekommt einen Einführungspreis.",
+  "faq_title": "Häufige Fragen",
+  "faq": [
+    {"q": "Gibt es die App schon?", "a": "Noch nicht. Wir bereiten sie vor, und die Warteliste zeigt uns, ob sie dir helfen würde. Zum Start sagen wir dir Bescheid."},
+    {"q": "Muss ich schon Japanisch können?", "a": "Nein. Kotoba Trip ist für absolute Anfänger gedacht, die bald nach Japan reisen."},
+    {"q": "Warum keine App auf Englisch?", "a": "Eine schwierige Sprache über eine andere Fremdsprache zu lernen, kostet zusätzlich Kraft. Hier wird alles in deiner Sprache erklärt."},
+    {"q": "Wer steckt hinter Kotoba Trip?", "a": "Ein kleines Team aus Japan, das deine Japanreise einfacher und herzlicher machen möchte."}
+  ],
+  "cta_title": "Du reist bald nach Japan?",
+  "cta_text": "Trag dich ein – dann gehörst du zu den Ersten, die Kotoba Trip ausprobieren.",
+  "cta_button": "Auf die Warteliste",
+  "privacy_title": "Deine Daten",
+  "privacy_text": "Das Anmeldeformular wird von Tally (tally.so) bereitgestellt. Wir erheben deine E-Mail-Adresse und deine Sprache, ausschließlich um dich über den Start von Kotoba Trip zu informieren. Wir geben sie an niemanden weiter. Du kannst jederzeit die Löschung verlangen: {email}. Diese Seite verwendet keine Cookies und keine Analyse-Tools.",
+  "operator_label": "Verantwortlich (Impressum)",
+  "footer": "Kotoba Trip — Projekt in Vorbereitung."
+}
