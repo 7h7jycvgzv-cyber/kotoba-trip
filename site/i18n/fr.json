@@ -1,0 +1,49 @@
+{
+  "html_lang": "fr",
+  "lang_name": "Français",
+  "title": "Kotoba Trip — Parlez japonais pendant votre voyage au Japon",
+  "description": "Avant votre voyage au Japon, entraînez-vous à parler japonais avec une IA qui vous explique tout en français. Inscrivez-vous sur la liste d'attente.",
+  "nav_cta": "Liste d'attente",
+  "hero_kicker": "Bientôt disponible · en français",
+  "hero_title": "Parlez japonais au Japon, dès votre premier jour.",
+  "hero_sub": "Commander au restaurant, prendre le bon train, arriver au ryokan : entraînez-vous à voix haute avec une IA qui corrige et explique tout en français. Pas besoin de passer par l'anglais.",
+  "hero_cta": "Rejoindre la liste d'attente",
+  "hero_note": "Gratuit, sans engagement. Nous vous écrirons une seule fois, au lancement.",
+  "demo_title": "Essayez : quatre phrases utiles",
+  "demo_hint": "Appuyez sur ▶ pour écouter la prononciation japonaise (voix de votre navigateur).",
+  "listen": "Écouter",
+  "scenes": [
+    {"label": "Au restaurant", "tr": "Celui-ci, s'il vous plaît (un seul)."},
+    {"label": "Dans le train", "tr": "Est-ce que ce train va à Kyoto ?"},
+    {"label": "Au ryokan", "tr": "Je voudrais faire l'enregistrement, s'il vous plaît."},
+    {"label": "En boutique", "tr": "Est-ce que je peux payer par carte ?"}
+  ],
+  "features_title": "Ce que Kotoba Trip vous apportera",
+  "features": [
+    {"t": "Des situations de voyage réelles", "d": "Restaurant, gare, hôtel, boutique, temple, pharmacie : vous apprenez exactement ce dont vous aurez besoin, rien de plus."},
+    {"t": "Une IA qui vous parle en français", "d": "Vous parlez japonais, l'IA vous répond, puis vous explique en français ce qui était juste et comment dire mieux."},
+    {"t": "Les codes et la politesse", "d": "Quand s'incliner, comment remercier, quoi éviter : de courtes explications culturelles pour voyager à l'aise."}
+  ],
+  "how_title": "Comment ça marchera",
+  "steps": [
+    "Indiquez la date et les étapes de votre voyage.",
+    "Recevez un programme de 4 à 6 semaines, quelques minutes par jour.",
+    "Entraînez-vous à voix haute avec l'IA, puis gardez vos phrases sur votre téléphone pendant le voyage."
+  ],
+  "price_title": "Prix prévu",
+  "price_text": "Un paiement unique pour votre voyage, autour de 19 à 29 €. Les personnes inscrites sur la liste d'attente auront un tarif de lancement.",
+  "faq_title": "Questions fréquentes",
+  "faq": [
+    {"q": "L'application existe-t-elle déjà ?", "a": "Pas encore. Nous la préparons et la liste d'attente nous aide à savoir si elle vous serait utile. Vous serez prévenu au lancement."},
+    {"q": "Faut-il connaître le japonais ?", "a": "Non. Kotoba Trip est pensé pour les débutants complets qui partent bientôt au Japon."},
+    {"q": "Pourquoi pas une application en anglais ?", "a": "Apprendre une langue difficile à travers une autre langue étrangère ajoute de la fatigue. Ici, tout est expliqué dans votre langue."},
+    {"q": "Qui est derrière Kotoba Trip ?", "a": "Une petite équipe japonaise qui veut que votre voyage au Japon soit plus simple et plus chaleureux."}
+  ],
+  "cta_title": "Vous partez au Japon bientôt ?",
+  "cta_text": "Inscrivez-vous : vous serez parmi les premiers à essayer Kotoba Trip.",
+  "cta_button": "Rejoindre la liste d'attente",
+  "privacy_title": "Vos données",
+  "privacy_text": "Le formulaire d'inscription est géré par Tally (tally.so). Nous recueillons votre adresse e-mail et votre langue, uniquement pour vous prévenir du lancement de Kotoba Trip. Nous ne les partageons avec personne. Vous pouvez demander leur suppression à tout moment : {email}. Cette page n'utilise ni cookies ni outils de mesure d'audience.",
+  "operator_label": "Responsable du site",
+  "footer": "Kotoba Trip — projet en préparation."
+}
