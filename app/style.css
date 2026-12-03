@@ -1,0 +1,60 @@
+:root{--ink:#1d1d1f;--muted:#6b6f75;--line:#e6e2dc;--paper:#fbf8f3;--red:#c8102e;--red-dark:#9d0c24;--card:#fff;--ok:#1e7d43;--fix:#b35c00}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+.screen{display:flex;flex-direction:column;height:100%;max-width:720px;margin:0 auto}
+.screen[hidden]{display:none}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--paper)}
+.logo{font-weight:800;font-size:1.15rem;flex:1}
+.logo span{color:var(--red)}
+.title{flex:1;font-weight:700;text-align:center}
+.icon{border:0;background:transparent;font-size:1.3rem;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.icon:hover,.icon:focus-visible{background:var(--line)}
+select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px}
+.home{padding:24px 16px;overflow-y:auto}
+.tagline{color:var(--red-dark);font-weight:700;margin:0}
+h1{font-size:1.7rem;margin:4px 0 20px}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scene{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;cursor:pointer;min-height:132px}
+.scene:hover,.scene:focus-visible{border-color:var(--red);outline:none}
+.scene .emoji{font-size:2rem}
+.scene b{font-size:1.05rem}
+.scene small{color:var(--muted)}
+.privacy{color:var(--muted);font-size:.8rem;margin-top:24px}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;border-radius:18px;padding:12px 14px}
+.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
+.ja{font-size:1.25rem;font-weight:600}
+.romaji{color:var(--red-dark);font-style:italic;font-size:.95rem}
+.tr{color:var(--muted);font-size:.95rem;margin-top:2px}
+.play{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 10px;margin-top:6px;cursor:pointer;font-size:.85rem}
+.fb{align-self:flex-end;max-width:86%;font-size:.9rem;border-radius:12px;padding:8px 12px;margin-top:-6px}
+.fb.ok{color:var(--ok);background:#e9f6ee}
+.fb.fix{color:var(--fix);background:#fdf1e3}
+.fb .better{display:block;color:var(--ink);font-weight:600;margin-top:2px}
+.typing{align-self:flex-start;color:var(--muted);letter-spacing:3px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.notice{align-self:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.notice b{display:block;margin-bottom:8px}
+.btn{border:0;background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:10px 18px;margin:4px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--red-dark);border:1px solid var(--red)}
+.composer{border-top:1px solid var(--line);padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--paper)}
+.suggest{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.suggest:empty{display:none}
+.suggest .label{flex:none;align-self:center;color:var(--muted);font-size:.8rem}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 12px;text-align:left;cursor:pointer;max-width:240px}
+.chip:hover,.chip:focus-visible{border-color:var(--red)}
+.chip .j{display:block;font-weight:600}
+.chip .m{display:block;color:var(--muted);font-size:.8rem}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:12px 16px;font-size:1rem}
+.row input:focus{outline:2px solid var(--red);outline-offset:-1px}
+.mic,.send{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem}
+.mic{background:var(--card);border:1px solid var(--line)}
+.mic.on{background:var(--red);color:#fff;animation:blink 1s infinite}
+.mic[hidden]{display:none}
+.send{background:var(--red);color:#fff}
+.send:disabled,.chip:disabled{opacity:.4;cursor:default}
+@media (max-width:380px){.scenes{grid-template-columns:1fr}.scene{min-height:auto}}

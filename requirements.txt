@@ -1,0 +1,2 @@
+# Only the server (kotoba/server.py) uses this. The landing page build and the tests need nothing.
+anthropic

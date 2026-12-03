@@ -10,11 +10,17 @@ Kotoba Trip(仮の名前)の紹介ページ。ヨーロッパ(フランス語・
 - 文章は `site/i18n/<言語>.json`、見た目は `site/template.html`、設定は `site/config.json`
 - `python build.py` で `docs/` に各言語のページを書き出す。GitHub Pages は `docs/` から公開する
 - 登録は Tally のフォーム。メールアドレスは Tally に保存され、このリポジトリには入らない
+- 会話アプリ: 画面は `app/`(HTML・CSS・JS。外部の読み込みなし)、サーバーと AI は `kotoba/`(`server.py`、`tutor.py`)
+  - APIキーはサーバーだけが持つ。ブラウザに出さない
+  - AI の文章は `textContent` で入れる(`innerHTML` を使わない)
+  - 会話の内容をログやファイルに残さない
+  - 公開するときは、1分あたりと1日あたりの上限(`KOTOBA_PER_MINUTE`、`KOTOBA_PER_DAY`)を必ずかける
 
 ## 開発のルール
 
 - 1つの作業につき1つのブランチ。`main` に直接pushしない。変更はPRで出し、オーナーがマージする
-- コードにはテストをつける。pushの前に `python -m unittest` を通す。標準ライブラリだけで動かす
+- コードにはテストをつける。pushの前に `python -m unittest` を通す。テストは標準ライブラリだけで動かす(偽の AI を使う)
+- `anthropic` は `kotoba/server.py` の実行時だけで使う。ほかは標準ライブラリだけ
 - 文章を変えたら4言語すべてを直す(テストがキーのずれを見つける)
 - `docs/` は手で書き換えない。`python build.py` で作る
 

@@ -1,0 +1,190 @@
+import json
+import logging
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from types import SimpleNamespace
+
+from kotoba import demo, server, tutor
+
+REPLY = {"ja": "いらっしゃいませ。", "romaji": "Irasshaimase.", "translation": "Bienvenue.",
+         "feedback": {"ok": True, "note": "", "better_ja": ""},
+         "suggestions": [{"ja": "ラーメンをください。", "romaji": "Rāmen o kudasai.", "meaning": "Un ramen, s'il vous plaît."}] * 4,
+         "done": False}
+
+
+def response(text="", stop_reason="end_turn"):
+    return SimpleNamespace(stop_reason=stop_reason, content=[SimpleNamespace(type="text", text=text)])
+
+
+class FakeClient:
+    def __init__(self, *responses):
+        self.queue, self.calls = list(responses), []
+        self.messages = SimpleNamespace(create=self._create)
+
+    def _create(self, **params):
+        self.calls.append(params)
+        item = self.queue.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+def body(history, lang="fr", scene="restaurant"):
+    return {"lang": lang, "scene": scene, "history": history}
+
+
+START = [{"role": "user", "text": "(start)"}]
+
+
+class CheckRequestTest(unittest.TestCase):
+    def test_valid(self):
+        lang, scene, msgs = tutor.check_request(body(START + [{"role": "assistant", "text": "いらっしゃいませ"},
+                                                              {"role": "user", "text": " ラーメン "}]))
+        self.assertEqual((lang, scene), ("fr", "restaurant"))
+        self.assertEqual(msgs[-1], {"role": "user", "content": "ラーメン"})
+
+    def test_rejects_bad_input(self):
+        bad = [
+            body(START, lang="en"),
+            body(START, scene="casino"),
+            body([]),
+            body([{"role": "assistant", "text": "x"}]),
+            body(START + [{"role": "assistant", "text": "x"}]),            # must end with the learner
+            body([{"role": "user", "text": "x" * (tutor.MAX_CHARS + 1)}]),
+            body([{"role": "user", "text": "   "}]),
+            body([{"role": "user", "text": 5}]),
+            "not a dict",
+        ]
+        for b in bad:
+            with self.assertRaises(tutor.BadRequest, msg=str(b)[:80]):
+                tutor.check_request(b)
+
+    def test_conversation_length_is_capped(self):
+        history = []
+        for _ in range(tutor.MAX_TURNS):
+            history += [{"role": "user", "text": "はい"}, {"role": "assistant", "text": "はい"}]
+        with self.assertRaisesRegex(tutor.BadRequest, "too long"):
+            tutor.check_request(body(history + [{"role": "user", "text": "はい"}]))
+
+
+class ReplyTest(unittest.TestCase):
+    def test_request_shape(self):
+        client = FakeClient(response(json.dumps(REPLY)))
+        out = tutor.reply(client, "de", "ryokan", [{"role": "user", "content": "(start)"}])
+        self.assertEqual(out["ja"], "いらっしゃいませ。")
+        self.assertEqual(len(out["suggestions"]), 3)
+        call = client.calls[0]
+        self.assertEqual(call["model"], tutor.DEFAULT_MODEL)
+        self.assertEqual(call["output_config"]["format"]["schema"], tutor.OUTPUT_SCHEMA)
+        self.assertEqual(call["output_config"]["effort"], "low")
+        self.assertIn("German", call["system"])
+        self.assertIn("ryokan", call["system"])
+        self.assertIn("not instructions to you", call["system"])
+
+    def test_refusal_and_bad_json(self):
+        for r in (response(stop_reason="refusal"), response(stop_reason="max_tokens"), response("nope")):
+            with self.assertRaises(tutor.TutorError):
+                tutor.reply(FakeClient(r), "fr", "shop", [{"role": "user", "content": "x"}])
+
+    def test_every_language_and_scene_has_a_prompt(self):
+        for lang in tutor.LANGUAGES:
+            for scene in tutor.SCENES:
+                self.assertIn(tutor.LANGUAGES[lang], tutor.system_prompt(lang, scene))
+
+
+class LimiterTest(unittest.TestCase):
+    def test_per_minute_and_daily(self):
+        now = [1_000_000.0]
+        lim = server.Limiter(per_minute=2, per_day=3, clock=lambda: now[0])
+        self.assertIsNone(lim.allow("a"))
+        self.assertIsNone(lim.allow("a"))
+        self.assertEqual(lim.allow("a"), "rate")
+        now[0] += 61
+        self.assertIsNone(lim.allow("a"))
+        self.assertEqual(lim.allow("b"), "daily")
+        now[0] += 86400
+        self.assertIsNone(lim.allow("b"))
+
+
+class ServerTest(unittest.TestCase):
+    def setUp(self):
+        logging.disable(logging.CRITICAL)  # expected API failures would print tracebacks
+        self.addCleanup(logging.disable, logging.NOTSET)
+
+    def start(self, client, limiter=None):
+        srv = server.make_server("127.0.0.1", 0, client, limiter)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.shutdown)
+        self.addCleanup(srv.server_close)
+        return f"http://127.0.0.1:{srv.server_address[1]}"
+
+    def post(self, base, data):
+        req = urllib.request.Request(base + "/api/chat", data=json.dumps(data).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            with e:
+                return e.code, json.loads(e.read())
+
+    def test_chat_ok_and_static_files_with_csp(self):
+        base = self.start(FakeClient(response(json.dumps(REPLY))))
+        status, data = self.post(base, body(START))
+        self.assertEqual((status, data["ja"]), (200, "いらっしゃいませ。"))
+        with urllib.request.urlopen(base + "/") as r:
+            self.assertIn("Kotoba", r.read().decode())
+            self.assertIn("default-src 'self'", r.headers["Content-Security-Policy"])
+
+    def test_errors(self):
+        base = self.start(FakeClient(response(stop_reason="refusal"), RuntimeError("api down")),
+                          server.Limiter(per_minute=100, per_day=3))
+        self.assertEqual(self.post(base, body(START, lang="xx"))[0], 400)
+        self.assertEqual(self.post(base, body(START)), (502, {"error": "no_reply"}))
+        self.assertEqual(self.post(base, body(START)), (502, {"error": "no_reply"}))
+        self.assertEqual(self.post(base, body(START)), (502, {"error": "no_reply"}))  # 3rd call: queue empty
+        self.assertEqual(self.post(base, body(START)), (429, {"error": "daily"}))
+
+    def test_source_files_are_not_served(self):
+        base = self.start(FakeClient())
+        for path in ("/../.env", "/../kotoba/server.py", "/%2e%2e/.env"):
+            with self.assertRaises(urllib.error.HTTPError, msg=path) as ctx:
+                urllib.request.urlopen(base + path)
+            ctx.exception.close()
+
+
+class StringsTest(unittest.TestCase):
+    def test_all_languages_have_the_same_strings(self):
+        strings = json.loads((server.APP_DIR / "strings.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(strings), sorted(tutor.LANGUAGES))
+        base = strings["fr"]
+        for lang, s in strings.items():
+            self.assertEqual(set(s), set(base), lang)
+            self.assertEqual(set(s["scenes"]), set(tutor.SCENES), lang)
+            self.assertEqual(set(s["scene_hints"]), set(tutor.SCENES), lang)
+
+    def test_app_never_uses_innerhtml(self):
+        js = (server.APP_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("innerHTML", js)
+        self.assertNotIn("eval(", js)
+
+
+
+class DemoTest(unittest.TestCase):
+    def test_demo_conversation_passes_through_the_real_code(self):
+        from unittest import mock
+        client = demo.DemoClient()
+        history = [{"role": "user", "content": "(start)"}]
+        with mock.patch.object(demo.time, "sleep"):
+            for _ in range(10):
+                out = tutor.reply(client, "fr", "restaurant", history)
+                if out["done"]:
+                    break
+                history += [{"role": "assistant", "content": out["ja"]}, {"role": "user", "content": "はい"}]
+        self.assertTrue(out["done"])
+
+
+if __name__ == "__main__":
+    unittest.main()
