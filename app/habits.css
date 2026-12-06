@@ -1,0 +1,33 @@
+/* Daily habits on the home screen (habits.js): level, streak, word of the day, my words, reminder. */
+.habits{margin:16px 0 8px;display:flex;flex-direction:column;gap:10px}
+.habits[hidden]{display:none}
+.hb-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px}
+.hb-grid{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.hb-top{display:flex;align-items:center;gap:8px}
+.hb-note{color:var(--muted);font-size:.85rem;margin:4px 0 0}
+.hb-link{border:0;background:none;color:var(--red-dark);text-decoration:underline;cursor:pointer;padding:4px}
+.hb-label{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.hb-big{font-size:2rem;font-weight:800;line-height:1.1}
+.hb-rest{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:.9rem}
+.hb-rest select{padding:4px 8px}
+.hb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hb-ja{font-size:1.8rem;font-weight:700}
+.hb-read{color:var(--red-dark);font-size:.95rem}
+.hb-meaning{margin:4px 0 8px}
+.hb-word .btn{margin:0}
+.btn:disabled{opacity:.55;cursor:default}
+a.btn{display:inline-block;text-decoration:none;margin:8px 0 0}
+.hb-level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.hb-level{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;cursor:pointer}
+.hb-level:hover,.hb-level:focus-visible,.hb-level[aria-pressed=true]{border-color:var(--red);outline:none}
+.hb-level small{color:var(--muted)}
+details.hb-card summary{cursor:pointer;font-weight:700}
+.hb-words ul{list-style:none;margin:8px 0 0;padding:0}
+.hb-words li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.hb-words li b{font-size:1.15rem}
+.hb-flag{font-size:.75rem;color:var(--fix);background:#fdf1e3;border-radius:999px;padding:1px 8px}
+.hb-x{margin-left:auto;border:0;background:none;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:50%}
+.hb-x:hover,.hb-x:focus-visible{background:var(--line)}
+.hb-remind input{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--paper)}
+.hb-remind label{margin-top:10px}
+@media (max-width:480px){.hb-grid{grid-template-columns:1fr}}

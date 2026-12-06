@@ -19,6 +19,7 @@ from functools import partial
 import socketserver
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from . import tutor
 
@@ -68,6 +69,23 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Referrer-Policy", "same-origin")
         self.send_header("Permissions-Policy", "microphone=(self), camera=(), geolocation=()")
         super().end_headers()
+
+    def do_GET(self):
+        url = urlsplit(self.path)
+        if url.path != "/api/reminder.ics":
+            return super().do_GET()
+        from . import reminder  # daily reminder as a calendar event (no accounts, no push server)
+        try:
+            body = reminder.calendar(*reminder.check_params(parse_qs(url.query))).encode("utf-8")
+        except tutor.BadRequest as err:
+            return self.send_json(400, {"error": "bad_request", "detail": str(err)})
+        self.send_response(200)
+        self.send_header("Content-Type", "text/calendar; charset=utf-8")
+        self.send_header("Content-Disposition", 'attachment; filename="kotoba-trip.ics"')
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
 
     def log_message(self, fmt, *args):  # no visitor IPs or message text in the logs
         log.debug(fmt, *args)
