@@ -25,7 +25,10 @@
     "too_long": "Conversation terminée : recommencez pour continuer.",
     "privacy": "Vos messages sont envoyés à l'IA (Anthropic) pour répondre, et ne sont pas conservés par Kotoba Trip. N'écrivez pas d'informations personnelles.",
     "purpose": "Pourquoi le japonais ?",
-    "tracks": {"travel": "Voyage", "anime": "Anime & manga"}
+    "tracks": {"travel": "Voyage", "anime": "Anime & manga"},
+    "habits": {"level_title": "Quel est votre niveau ?", "level_note": "Indicatif : niveaux du CECR et équivalent JLPT approximatif. Vous pouvez changer à tout moment.", "level_short": "Niveau", "indicative": "indicatif", "change": "Changer", "streak_label": "jours d'affilée", "today_done": "Pratique du jour faite ✓", "today_todo": "Pratiquez aujourd'hui pour garder la série.", "rest_day": "Jour de repos :", "rest_none": "Aucun", "rest_hint": "Ce jour-là, la série ne s'arrête pas.", "wotd": "Mot du jour", "save": "Enregistrer", "saved": "Enregistré", "learned": "Je l'ai appris", "learned_done": "Appris aujourd'hui", "my_words": "Mes mots", "empty": "Aucun mot pour l'instant. Enregistrez le mot du jour ou les mots que vous cherchez.", "remove": "Retirer", "reminder": "Rappel quotidien", "reminder_time": "Heure :", "add_calendar": "Ajouter à mon agenda", "reminder_hint": "Ajoute un seul événement répété dans votre agenda (sauf le jour de repos). Si vous changez l'heure, supprimez l'ancien événement.", "ics_title": "Kotoba Trip : 5 minutes de japonais", "ics_desc": "Le mot du jour et une petite conversation."},
+    "levels": {"A1": "Je débute", "A2": "Phrases simples du quotidien", "B1": "Je me débrouille en voyage", "B2": "Conversations sur beaucoup de sujets", "C1": "Presque tout, avec nuance"},
+    "real_life": {"casual": "entre amis seulement", "anime_only": "anime seulement"}
   },
   "de": {
     "lang_name": "Deutsch",
@@ -53,7 +56,10 @@
     "too_long": "Gespräch beendet: starte neu, um weiterzumachen.",
     "privacy": "Deine Nachrichten werden zur Beantwortung an die KI (Anthropic) gesendet und von Kotoba Trip nicht gespeichert. Gib keine persönlichen Daten ein.",
     "purpose": "Wofür lernst du Japanisch?",
-    "tracks": {"travel": "Reise", "anime": "Anime & Manga"}
+    "tracks": {"travel": "Reise", "anime": "Anime & Manga"},
+    "habits": {"level_title": "Wie gut kannst du schon Japanisch?", "level_note": "Zur Orientierung: GER-Niveau und ungefähr entsprechendes JLPT-Niveau. Du kannst es jederzeit ändern.", "level_short": "Niveau", "indicative": "ungefähr", "change": "Ändern", "streak_label": "Tage in Folge", "today_done": "Heute schon geübt ✓", "today_todo": "Übe heute, damit deine Serie weiterläuft.", "rest_day": "Ruhetag:", "rest_none": "Keiner", "rest_hint": "An diesem Tag reißt deine Serie nicht ab.", "wotd": "Wort des Tages", "save": "Speichern", "saved": "Gespeichert", "learned": "Gelernt", "learned_done": "Heute gelernt", "my_words": "Meine Wörter", "empty": "Noch keine Wörter. Speichere das Wort des Tages oder Wörter, die du nachschlägst.", "remove": "Entfernen", "reminder": "Tägliche Erinnerung", "reminder_time": "Uhrzeit:", "add_calendar": "Zum Kalender hinzufügen", "reminder_hint": "Fügt deinem Kalender einen einzigen wiederkehrenden Termin hinzu (nicht am Ruhetag). Wenn du die Uhrzeit änderst, lösche den alten Termin.", "ics_title": "Kotoba Trip: 5 Minuten Japanisch", "ics_desc": "Das Wort des Tages und ein kurzes Gespräch."},
+    "levels": {"A1": "Ich fange gerade an", "A2": "Einfache Sätze im Alltag", "B1": "Ich komme auf Reisen zurecht", "B2": "Gespräche über viele Themen", "C1": "Fast alles, mit Nuancen"},
+    "real_life": {"casual": "nur unter Freunden", "anime_only": "nur im Anime"}
   },
   "it": {
     "lang_name": "Italiano",
@@ -81,7 +87,10 @@
     "too_long": "Conversazione finita: ricomincia per continuare.",
     "privacy": "I tuoi messaggi vengono inviati all'IA (Anthropic) per rispondere e non vengono conservati da Kotoba Trip. Non scrivere dati personali.",
     "purpose": "Perché il giapponese?",
-    "tracks": {"travel": "Viaggio", "anime": "Anime e manga"}
+    "tracks": {"travel": "Viaggio", "anime": "Anime e manga"},
+    "habits": {"level_title": "Qual è il tuo livello?", "level_note": "Indicativo: livelli del QCER e livello JLPT più o meno corrispondente. Puoi cambiarlo quando vuoi.", "level_short": "Livello", "indicative": "indicativo", "change": "Cambia", "streak_label": "giorni di fila", "today_done": "Pratica di oggi fatta ✓", "today_todo": "Esercitati oggi per non interrompere la serie.", "rest_day": "Giorno di riposo:", "rest_none": "Nessuno", "rest_hint": "Quel giorno la serie non si interrompe.", "wotd": "Parola del giorno", "save": "Salva", "saved": "Salvata", "learned": "L'ho imparata", "learned_done": "Imparata oggi", "my_words": "Le mie parole", "empty": "Ancora nessuna parola. Salva la parola del giorno o le parole che cerchi.", "remove": "Rimuovi", "reminder": "Promemoria giornaliero", "reminder_time": "Ora:", "add_calendar": "Aggiungi al calendario", "reminder_hint": "Aggiunge un solo evento ripetuto al tuo calendario (non nel giorno di riposo). Se cambi l'ora, elimina il vecchio evento.", "ics_title": "Kotoba Trip: 5 minuti di giapponese", "ics_desc": "La parola del giorno e una breve conversazione."},
+    "levels": {"A1": "Comincio ora", "A2": "Frasi semplici di tutti i giorni", "B1": "Me la cavo in viaggio", "B2": "Conversazioni su molti argomenti", "C1": "Quasi tutto, con sfumature"},
+    "real_life": {"casual": "solo tra amici", "anime_only": "solo negli anime"}
   },
   "es": {
     "lang_name": "Español",
@@ -109,6 +118,9 @@
     "too_long": "Conversación terminada: empieza de nuevo para seguir.",
     "privacy": "Tus mensajes se envían a la IA (Anthropic) para responder y Kotoba Trip no los guarda. No escribas datos personales.",
     "purpose": "¿Para qué aprendes japonés?",
-    "tracks": {"travel": "Viaje", "anime": "Anime y manga"}
+    "tracks": {"travel": "Viaje", "anime": "Anime y manga"},
+    "habits": {"level_title": "¿Cuál es tu nivel?", "level_note": "Orientativo: niveles del MCER y el nivel JLPT aproximado. Puedes cambiarlo cuando quieras.", "level_short": "Nivel", "indicative": "orientativo", "change": "Cambiar", "streak_label": "días seguidos", "today_done": "Práctica de hoy hecha ✓", "today_todo": "Practica hoy para mantener la racha.", "rest_day": "Día de descanso:", "rest_none": "Ninguno", "rest_hint": "Ese día la racha no se corta.", "wotd": "Palabra del día", "save": "Guardar", "saved": "Guardada", "learned": "La he aprendido", "learned_done": "Aprendida hoy", "my_words": "Mis palabras", "empty": "Aún no hay palabras. Guarda la palabra del día o las palabras que busques.", "remove": "Quitar", "reminder": "Recordatorio diario", "reminder_time": "Hora:", "add_calendar": "Añadir al calendario", "reminder_hint": "Añade un solo evento repetido a tu calendario (no el día de descanso). Si cambias la hora, borra el evento anterior.", "ics_title": "Kotoba Trip: 5 minutos de japonés", "ics_desc": "La palabra del día y una conversación corta."},
+    "levels": {"A1": "Estoy empezando", "A2": "Frases sencillas del día a día", "B1": "Me defiendo de viaje", "B2": "Conversaciones sobre muchos temas", "C1": "Casi todo, con matices"},
+    "real_life": {"casual": "solo entre amigos", "anime_only": "solo en el anime"}
   }
 }

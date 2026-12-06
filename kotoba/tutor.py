@@ -16,6 +16,8 @@ MAX_TOKENS = 4000
 MAX_TURNS = 30                  # learner messages per conversation
 MAX_CHARS = 300                 # per learner message
 LANGUAGES = {"fr": "French", "de": "German", "it": "Italian", "es": "Spanish"}
+# Level the learner picked in the app (CEFR) and the JLPT level it roughly matches (JF Standard; a guide, not official).
+LEVELS = {"A1": "N5", "A2": "N4", "B1": "N3", "B2": "N2", "C1": "N1"}
 
 # Each scene: who the AI plays, how it speaks, and when the scene is over.
 # "polite" = です/ます (strangers, staff); "casual" = plain form (friends, classmates).
@@ -142,10 +144,10 @@ def system_prompt(lang: str, scene: str) -> str:
     return f"""You are the conversation partner in Kotoba Trip, an app where people practice speaking Japanese for what they love about Japan: a trip, anime and manga, or friends.
 
 Role: you are {sc["role"]}
-The learner is a beginner whose own language is {language}.
+The learner is learning Japanese; their own language is {language}.
 
 Each turn, reply as the person in Japan:
-- "ja": one or two short, natural sentences in {_REGISTER[sc["register"]]}, at beginner level (JLPT N5-N4). Use kanji only for very common words.
+- "ja": one or two short, natural sentences in {_REGISTER[sc["register"]]}, at the learner's level: beginner (JLPT N5-N4) unless the first message gives another level; then use the words and grammar of that JLPT level, still short. Below N3, use kanji only for very common words.
 - "romaji": Hepburn romaji of "ja" with macrons (ō, ū).
 - "translation": the meaning of "ja" in {language}.
 - "feedback" on the learner's last message, written in {language}, warm and short (one sentence):
@@ -154,7 +156,7 @@ Each turn, reply as the person in Japan:
   - "better_ja": a more natural way to say what the learner meant, in Japanese. Empty if it was already natural.
   - If the learner wrote in {language} instead of Japanese, set ok=false, give the Japanese for it in "better_ja", and still answer in the role.
 {_REGISTER_FEEDBACK[sc["register"]]}  - If the learner uses rough or theatrical words heard in anime (俺様, 貴様, てめえ, ~だぜ, ~でござる), set ok=false: say kindly that it sounds rude or like a character in real life, and give a natural form in "better_ja".
-  - On the very first turn (the learner said "(start)"), there is nothing to judge: ok=true, note "", better_ja "", and open the scene with a greeting.
+  - On the very first turn (the learner said "(start)", maybe with their level), there is nothing to judge: ok=true, note "", better_ja "", and open the scene with a greeting.
 - "suggestions": 3 short things the learner could say next, easiest first, each with "ja", "romaji", "meaning" (in {language}), in the register the learner should use in this scene.
 - "done": true only when the scene has reached its natural end: {sc["end"]}.
 
@@ -188,6 +190,11 @@ def check_request(data: dict) -> tuple[str, str, list[dict]]:
         raise BadRequest("history must end with the learner's message")
     if len(clean) // 2 + 1 > MAX_TURNS:
         raise BadRequest("conversation is too long; start a new one")
+    level = data.get("level")
+    if level is not None:  # optional; sent with the first message so the system prompt stays the same for every level
+        if level not in LEVELS:
+            raise BadRequest("unknown level")
+        clean[0]["content"] += f"\n[Learner level: CEFR {level}, about JLPT {LEVELS[level]}]"
     return lang, scene, clean
 
 

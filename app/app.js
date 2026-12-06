@@ -83,6 +83,7 @@ function applyLang(code) {
   $("send").setAttribute("aria-label", S.send);
   updateSound();
   renderHome();
+  window.KT?.habits?.render({ S, lang, speak });  // level, word of the day, streak, my words, reminder (habits.js)
 }
 
 function renderHome() {
@@ -204,7 +205,7 @@ async function ask() {
     const res = await fetch("api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lang, scene, history }),
+      body: JSON.stringify({ lang, scene, history, level: window.KT?.habits?.level() }),
     });
     const data = await res.json().catch(() => ({}));
     dots.remove();
@@ -213,6 +214,7 @@ async function ask() {
     history.push({ role: "assistant", text: data.ja });
     addAi(data);
     if (data.done) {
+      window.KT?.habits?.practiced();  // a finished scene counts for the streak
       setSuggestions([]);
       notice("🎉 " + S.done_title, [[S.restart, () => start(scene)], [S.other_scene, () => show("home"), true]]);
     } else {
