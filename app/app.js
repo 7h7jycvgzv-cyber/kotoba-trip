@@ -1,7 +1,11 @@
 "use strict";
-// Kotoba Trip: pick a scene, talk with the AI in Japanese. All AI text is inserted with textContent.
+// Kotoba Trip: pick a purpose and a scene, talk with the AI in Japanese. All AI text is inserted with textContent.
 
-const SCENES = [["restaurant", "🍜"], ["train", "🚆"], ["ryokan", "♨️"], ["shop", "🛍️"]];
+// purpose -> scenes; must match TRACKS in kotoba/tutor.py (a test checks it)
+const TRACKS = [
+  ["travel", "✈️", [["restaurant", "🍜"], ["train", "🚆"], ["ryokan", "♨️"], ["shop", "🛍️"]]],
+  ["anime", "🎌", [["fan_friend", "💬"], ["school", "🏫"], ["senpai", "🥋"], ["anime_shop", "📚"]]],
+];
 const LANGS = ["fr", "de", "it", "es"];
 const $ = (id) => document.getElementById(id);
 const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
@@ -11,6 +15,7 @@ let S = {};            // UI strings for the current language
 let all = {};          // all UI strings
 let lang = "fr";
 let scene = null;
+let track = store.get("kt-track", "travel");
 let history = [];      // [{role, text}] sent to the server; starts with "(start)"
 let busy = false;
 let sound = store.get("kt-sound", "1") === "1";
@@ -77,9 +82,24 @@ function applyLang(code) {
   $("mic").setAttribute("aria-label", S.mic);
   $("send").setAttribute("aria-label", S.send);
   updateSound();
+  renderHome();
+}
+
+function renderHome() {
+  if (!TRACKS.some(([id]) => id === track)) track = TRACKS[0][0];
+  const tabs = $("tracks");
+  tabs.replaceChildren();
+  for (const [id, emoji] of TRACKS) {
+    const t = el("button", "track", emoji + " " + S.tracks[id]);
+    t.type = "button";
+    t.setAttribute("role", "radio");
+    t.setAttribute("aria-checked", String(id === track));
+    t.addEventListener("click", () => { track = id; store.set("kt-track", id); renderHome(); });
+    tabs.append(t);
+  }
   const box = $("scenes");
   box.replaceChildren();
-  for (const [id, emoji] of SCENES) {
+  for (const [id, emoji] of TRACKS.find(([t]) => t === track)[2]) {
     const b = el("button", "scene");
     b.type = "button";
     b.append(el("span", "emoji", emoji), el("b", null, S.scenes[id]), el("small", null, S.scene_hints[id]));

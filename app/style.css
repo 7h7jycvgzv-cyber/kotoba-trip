@@ -15,6 +15,11 @@ select{border:1px solid var(--line);background:var(--card);border-radius:10px;pa
 .home{padding:24px 16px;overflow-y:auto}
 .tagline{color:var(--red-dark);font-weight:700;margin:0}
 h1{font-size:1.7rem;margin:4px 0 20px}
+.purpose{font-size:1rem;color:var(--muted);font-weight:600;margin:16px 0 8px}
+.tracks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.track{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer}
+.track:hover,.track:focus-visible{border-color:var(--red);outline:none}
+.track[aria-checked=true]{background:var(--red);border-color:var(--red);color:#fff}
 .scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .scene{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;cursor:pointer;min-height:132px}
 .scene:hover,.scene:focus-visible{border-color:var(--red);outline:none}

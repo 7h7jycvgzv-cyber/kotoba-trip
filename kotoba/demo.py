@@ -26,15 +26,36 @@ _TURNS = [
 ]
 
 
+# Casual scenes (anime & manga): a fan chatting with a new friend.
+_CASUAL_TURNS = [
+    ("やあ!アニメ、好き?", "Yā! Anime, suki?", "Salut ! Tu aimes les animes ?",
+     {"ok": True, "note": "", "better_ja": ""},
+     [("うん、大好き!", "Un, daisuki!", "Oui, j'adore !"), ("ちょっと好き。", "Chotto suki.", "Un peu."),
+      ("マンガのほうが好き。", "Manga no hō ga suki.", "Je préfère les mangas.")]),
+    ("わかる!最近、何見てる?", "Wakaru! Saikin, nani miteru?", "Je comprends ! Tu regardes quoi en ce moment ?",
+     {"ok": True, "note": "Parfait : entre amis, on dit « suki » sans « desu ».", "better_ja": ""},
+     [("スポーツのアニメを見てる。", "Supōtsu no anime o miteru.", "Je regarde un anime de sport."),
+      ("おすすめある?", "Osusume aru?", "Tu as une recommandation ?"),
+      ("推しは誰?", "Oshi wa dare?", "C'est qui ton personnage préféré ?")]),
+    ("いいね!私も見てるよ。", "Ii ne! Watashi mo miteru yo.", "Cool ! Moi aussi je le regarde.",
+     {"ok": False, "note": "« ore-sama » fait très personnage d'anime : dans la vraie vie, ça sonne arrogant.",
+      "better_ja": "私も見てるよ。"},
+     [("また話そう!", "Mata hanasō!", "On en reparle !"), ("じゃあね!", "Jā ne!", "Salut !")]),
+    ("うん、また話そう!じゃあね!", "Un, mata hanasō! Jā ne!", "Oui, on en reparle ! Salut !",
+     {"ok": True, "note": "Très naturel !", "better_ja": ""}, []),
+]
+
+
 class DemoClient:
     def __init__(self):
         self.messages = SimpleNamespace(create=self._create)
 
-    def _create(self, messages, **_):
+    def _create(self, messages, system="", **_):
         time.sleep(0.6)  # feel of a real reply
-        ja, romaji, tr, fb, sug = _TURNS[min(len(messages) // 2, len(_TURNS) - 1)]
+        turns = _TURNS if "polite Japanese (です/ます)" in system else _CASUAL_TURNS
+        ja, romaji, tr, fb, sug = turns[min(len(messages) // 2, len(turns) - 1)]
         data = {"ja": ja, "romaji": romaji, "translation": tr, "feedback": fb,
                 "suggestions": [{"ja": a, "romaji": b, "meaning": c} for a, b, c in sug],
-                "done": len(messages) // 2 >= len(_TURNS) - 1}
+                "done": len(messages) // 2 >= len(turns) - 1}
         return SimpleNamespace(stop_reason="end_turn",
                                content=[SimpleNamespace(type="text", text=json.dumps(data, ensure_ascii=False))])
