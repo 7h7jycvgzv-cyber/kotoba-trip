@@ -4,7 +4,7 @@
 // purpose -> scenes; must match TRACKS in kotoba/tutor.py (a test checks it)
 const TRACKS = [
   ["travel", "✈️", [["restaurant", "🍜"], ["train", "🚆"], ["ryokan", "♨️"], ["shop", "🛍️"]]],
-  ["anime", "🎌", [["fan_friend", "💬"], ["school", "🏫"], ["senpai", "🥋"], ["anime_shop", "📚"]]],
+  ["anime", "🎌", [["fan_friend", "💬"], ["retro", "📺"], ["school", "🏫"], ["senpai", "🥋"], ["anime_shop", "📚"]]],
 ];
 const LANGS = ["fr", "de", "it", "es"];
 const $ = (id) => document.getElementById(id);

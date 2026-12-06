@@ -93,6 +93,15 @@ class ReplyTest(unittest.TestCase):
             for scene in tutor.SCENES:
                 self.assertIn(tutor.LANGUAGES[lang], tutor.system_prompt(lang, scene))
 
+    def test_anime_scenes_know_the_works_of_each_country(self):
+        self.assertIn("Olive et Tom = キャプテン翼", tutor.system_prompt("fr", "retro"))
+        self.assertIn("Ken il Guerriero = 北斗の拳", tutor.system_prompt("it", "fan_friend"))
+        self.assertIn("Oliver y Benji", tutor.system_prompt("es", "anime_shop"))
+        self.assertNotIn("Olive et Tom", tutor.system_prompt("es", "retro"))   # each language its own titles
+        self.assertNotIn("呪術廻戦", tutor.system_prompt("fr", "restaurant"))   # not in travel scenes
+        for lang in tutor.LANGUAGES:
+            self.assertGreaterEqual(len(tutor.CLASSICS[lang]), 5)
+
     def test_tracks_cover_every_scene_once(self):
         listed = [s for scenes in tutor.TRACKS.values() for s in scenes]
         self.assertEqual(sorted(listed), sorted(tutor.SCENES))
