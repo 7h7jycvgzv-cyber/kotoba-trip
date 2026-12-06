@@ -93,6 +93,31 @@ class ReplyTest(unittest.TestCase):
             for scene in tutor.SCENES:
                 self.assertIn(tutor.LANGUAGES[lang], tutor.system_prompt(lang, scene))
 
+    def test_anime_scenes_know_the_works_of_each_country(self):
+        self.assertIn("Olive et Tom = キャプテン翼", tutor.system_prompt("fr", "retro"))
+        self.assertIn("Ken il Guerriero = 北斗の拳", tutor.system_prompt("it", "fan_friend"))
+        self.assertIn("Oliver y Benji", tutor.system_prompt("es", "anime_shop"))
+        self.assertNotIn("Olive et Tom", tutor.system_prompt("es", "retro"))   # each language its own titles
+        self.assertNotIn("呪術廻戦", tutor.system_prompt("fr", "restaurant"))   # not in travel scenes
+        for lang in tutor.LANGUAGES:
+            self.assertGreaterEqual(len(tutor.CLASSICS[lang]), 5)
+
+    def test_tracks_cover_every_scene_once(self):
+        listed = [s for scenes in tutor.TRACKS.values() for s in scenes]
+        self.assertEqual(sorted(listed), sorted(tutor.SCENES))
+
+    def test_register_follows_the_scene(self):
+        self.assertIn("polite Japanese (です/ます)", tutor.system_prompt("fr", "restaurant"))
+        self.assertIn("casual Japanese between friends", tutor.system_prompt("fr", "fan_friend"))
+        senpai = tutor.system_prompt("fr", "senpai")
+        self.assertIn("as a senior speaks to a junior", senpai)
+        self.assertIn("casual speech to the senior is ok=false", senpai)
+        for scene in tutor.SCENES:  # every scene warns about anime-only speech and quoting works
+            prompt = tutor.system_prompt("es", scene)
+            self.assertIn("俺様", prompt)
+            self.assertIn("do not quote lines", prompt)
+            self.assertIn(tutor.SCENES[scene]["end"], prompt)
+
 
 class LimiterTest(unittest.TestCase):
     def test_per_minute_and_daily(self):
@@ -164,6 +189,18 @@ class StringsTest(unittest.TestCase):
             self.assertEqual(set(s), set(base), lang)
             self.assertEqual(set(s["scenes"]), set(tutor.SCENES), lang)
             self.assertEqual(set(s["scene_hints"]), set(tutor.SCENES), lang)
+            self.assertEqual(set(s["tracks"]), set(tutor.TRACKS), lang)
+
+    def test_app_lists_the_same_tracks_and_scenes_as_the_server(self):
+        import re
+        js = (server.APP_DIR / "app.js").read_text(encoding="utf-8")
+        block = js[js.index("const TRACKS = ["):js.index("];", js.index("const TRACKS = ["))]
+        found = {}
+        for line in block.splitlines()[1:]:
+            ids = re.findall(r'\["(\w+)"', line)
+            if ids:
+                found[ids[0]] = ids[1:]
+        self.assertEqual(found, tutor.TRACKS)
 
     def test_app_never_uses_innerhtml(self):
         js = (server.APP_DIR / "app.js").read_text(encoding="utf-8")
@@ -184,6 +221,13 @@ class DemoTest(unittest.TestCase):
                     break
                 history += [{"role": "assistant", "content": out["ja"]}, {"role": "user", "content": "はい"}]
         self.assertTrue(out["done"])
+
+    def test_demo_has_a_casual_conversation_for_anime_scenes(self):
+        from unittest import mock
+        client = demo.DemoClient()
+        with mock.patch.object(demo.time, "sleep"):
+            out = tutor.reply(client, "fr", "fan_friend", [{"role": "user", "content": "(start)"}])
+        self.assertEqual(out["ja"], demo._CASUAL_TURNS[0][0])
 
 
 if __name__ == "__main__":
