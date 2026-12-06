@@ -106,6 +106,7 @@ function renderHome() {
     b.addEventListener("click", () => start(id));
     box.append(b);
   }
+  window.KT?.animeTools?.render(track);  // anime & manga word tools (anime-tools.js)
 }
 
 function updateSound() {

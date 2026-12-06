@@ -6,6 +6,8 @@ import json
 import time
 from types import SimpleNamespace
 
+from . import anime_tools
+
 _TURNS = [
     ("いらっしゃいませ。何名様ですか?", "Irasshaimase. Nanmei-sama desu ka?", "Bienvenue. Combien de personnes ?",
      {"ok": True, "note": "", "better_ja": ""},
@@ -52,6 +54,9 @@ class DemoClient:
 
     def _create(self, messages, system="", **_):
         time.sleep(0.6)  # feel of a real reply
+        if anime_tools.DEMO_MARK in system:  # word tools: one fixed answer each
+            return SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(
+                type="text", text=json.dumps(anime_tools.demo_reply(system), ensure_ascii=False))])
         turns = _TURNS if "polite Japanese (です/ます)" in system else _CASUAL_TURNS
         ja, romaji, tr, fb, sug = turns[min(len(messages) // 2, len(turns) - 1)]
         data = {"ja": ja, "romaji": romaji, "translation": tr, "feedback": fb,

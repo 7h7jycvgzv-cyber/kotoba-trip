@@ -1,4 +1,4 @@
-"""Small web server: serves app/ and answers POST /api/chat.
+"""Small web server: serves app/ and answers POST /api/chat (conversation) and /api/explain, /api/convert (anime word tools).
 
     python -m kotoba.server            # http://127.0.0.1:8000
     python -m kotoba.server --host 0.0.0.0 --port 8080
@@ -20,7 +20,7 @@ import socketserver
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import tutor
+from . import anime_tools, tutor
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_DIR = ROOT / "app"
@@ -82,14 +82,18 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-        if self.path != "/api/chat":
+        if self.path != "/api/chat" and self.path not in anime_tools.PATHS:
             return self.send_json(404, {"error": "not_found"})
         length = int(self.headers.get("Content-Length") or 0)
         if not 0 < length <= MAX_BODY:
             return self.send_json(413, {"error": "too_large"})
         try:
             data = json.loads(self.rfile.read(length))
-            lang, scene, messages = tutor.check_request(data)
+            if self.path == "/api/chat":
+                lang, scene, messages = tutor.check_request(data)
+                answer = partial(tutor.reply, self.client, lang, scene, messages)
+            else:  # anime & manga word tools share the same limiter
+                answer = partial(anime_tools.reply, self.client, *anime_tools.check_request(self.path, data))
         except (json.JSONDecodeError, UnicodeDecodeError, tutor.BadRequest) as err:
             return self.send_json(400, {"error": "bad_request", "detail": str(err)})
         who = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
@@ -97,7 +101,7 @@ class Handler(SimpleHTTPRequestHandler):
         if blocked:
             return self.send_json(429, {"error": blocked})
         try:
-            return self.send_json(200, tutor.reply(self.client, lang, scene, messages))
+            return self.send_json(200, answer())
         except tutor.TutorError as err:
             log.warning("no reply: %s", err)
             return self.send_json(502, {"error": "no_reply"})
