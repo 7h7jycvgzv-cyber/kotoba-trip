@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23c8102e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
+<script src="anime-tools.js" defer></script>
 </head>
 <body>
 <div id="home" class="screen">
@@ -19,6 +20,7 @@
     <p class="tagline" data-t="tagline"></p>
     <p class="purpose" data-t="purpose"></p>
     <div class="tracks" id="tracks" role="radiogroup"></div>
+    <section id="anime-tools" class="anime-tools" hidden></section>
     <h1 data-t="choose"></h1>
     <div class="scenes" id="scenes"></div>
     <p class="privacy" data-t="privacy"></p>
@@ -41,6 +43,14 @@
       <button class="send" id="send" type="submit">➤</button>
     </form>
   </footer>
+</div>
+
+<div id="tools" class="screen" hidden>
+  <header class="bar">
+    <button class="icon" id="tools-back" type="button">←</button>
+    <div class="title" id="tools-title"></div>
+  </header>
+  <main class="home" id="tools-body"></main>
 </div>
 </body>
 </html>
